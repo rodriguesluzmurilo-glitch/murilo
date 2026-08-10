@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnimeVerse - Seu mundo dos animes</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0b0b12;
+            color: white;
+        }
+
+        /* HEADER */
+        header {
+            background: #11111b;
+            border-bottom: 1px solid #292938;
+            padding: 18px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #ff3c78;
+        }
+
+        .logo span {
+            color: #7c5cff;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #ddd;
+            text-decoration: none;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: #ff3c78;
+        }
+
+        .search {
+            background: #1b1b28;
+            border: 1px solid #303044;
+            border-radius: 25px;
+            padding: 10px 16px;
+            color: white;
+            outline: none;
+            width: 220px;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 470px;
+            padding: 80px 7%;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(90deg, #0b0b12 10%, rgba(11,11,18,.75), rgba(11,11,18,.2)),
+                url("https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1600&q=80")
+                center/cover;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: #ff3c78;
+        }
+
+        .hero p {
+            color: #ddd;
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            border: none;
+            background: linear-gradient(135deg, #ff3c78, #7c5cff);
+            color: white;
+            padding: 13px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* CONTAINER */
+        .container {
+            width: 88%;
+            max-width: 1400px;
+            margin: 45px auto;
+        }
+
+        .section-title {
+            font-size: 30px;
+            margin-bottom: 25px;
+        }
+
+        .section-title span {
+            color: #ff3c78;
+        }
+
+        /* CATEGORIAS */
+        .categories {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        .category {
+            padding: 10px 20px;
+            border-radius: 20px;
+            background: #191925;
+            color: #ddd;
+            cursor: pointer;
+            border: 1px solid #303044;
+            transition: .3s;
+        }
+
+        .category:hover,
+        .category.active {
+            background: #ff3c78;
+            color: white;
+        }
+
+        /* CARDS */
+        .anime-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 25px;
+        }
+
+        .anime-card {
+            background: #151520;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #252536;
+            transition: .3s;
+        }
+
+        .anime-card:hover {
+            transform: translateY(-8px);
+            border-color: #ff3c78;
+            box-shadow: 0 10px 30px rgba(255, 60, 120, .15);
+        }
+
+        .anime-card img {
+            width: 100%;
+            height: 270px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .anime-info {
+            padding: 15px;
+        }
+
+        .anime-info h3 {
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+
+        .anime-info p {
+            color: #999;
+            font-size: 14px;
+        }
+
+        .rating {
+            color: #ffd43b;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        /* DESTAQUE */
+        .featured {
+            margin-top: 70px;
+            padding: 35px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #171725, #25162a);
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .featured img {
+            width: 300px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .featured-content h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .featured-content p {
+            color: #bbb;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            background: #29293a;
+            padding: 7px 12px;
+            border-radius: 15px;
+            font-size: 13px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #11111b;
+            border-top: 1px solid #292938;
+            text-align: center;
+            padding: 35px;
+            margin-top: 70px;
+            color: #888;
+        }
+
+        footer strong {
+            color: #ff3c78;
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 850px) {
+            header {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            nav {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .search {
+                width: 180px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .featured {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .featured img {
+                width: 230px;
+                height: 320px;
+            }
+
+            .tags {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .hero {
+                min-height: 400px;
+                padding: 50px 6%;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .anime-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .anime-card img {
+                height: 220px;
+            }
+
+            .container {
+                width: 92%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Anime<span>Verse</span></div>
+
+    <nav>
+        <a href="#inicio">Início</a>
+        <a href="#animes">Animes</a>
+        <a href="#generos">Gêneros</a>
+        <a href="#destaque">Destaque</a>
+    </nav>
+
+    <input
+        type="text"
+        id="search"
+        class="search"
+        placeholder="🔍 Buscar anime..."
+    >
+</header>
+
+
+<section class="hero" id="inicio">
+    <div class="hero-content">
+        <h1>Explore o mundo dos <span>animes</span></h1>
+
+        <p>
+            Encontre seus animes favoritos, descubra novos mundos,
+            personagens incríveis e grandes aventuras.
+        </p>
+
+        <button class="btn" onclick="scrollToAnimes()">
+            Explorar animes
+        </button>
+    </div>
+</section>
+
+
+<main class="container">
+
+    <section id="generos">
+        <h2 class="section-title">Explorar por <span>gênero</span></h2>
+
+        <div class="categories">
+            <button class="category active" data-category="Todos">Todos</button>
+            <button class="category" data-category="Ação">Ação</button>
+            <button class="category" data-category="Aventura">Aventura</button>
+            <button class="category" data-category="Fantasia">Fantasia</button>
+            <button class="category" data-category="Comédia">Comédia</button>
+            <button class="category" data-category="Romance">Romance</button>
+        </div>
+    </section>
+
+
+    <section id="animes">
+        <h2 class="section-title">Animes <span>populares</span></h2>
+
+        <div class="anime-grid" id="animeGrid">
+
+            <div class="anime-card" data-name="Naruto" data-category="Ação">
+                <img src="https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?auto=format&fit=crop&w=500&q=80">
+                <div class="anime-info">
+                    <h3>Naruto</h3>
+                    <p>Ação • Aventura</p>
+                    <div class="rating">★★★★★ 9.2</div>
+                </div>
+            </div>
+
+            <div class="anime-card" data-name="One Piece" data-category="Aventura">
+                <img src="https://images.unsplash.com/photo-1560972550-aba3456b5564?auto=format&fit=crop&w=500&q=80">
+                <div class="anime-info">
+                    <h3>One Piece</h3>
+                    <p>Aventura • Ação</p>
+                    <div class="rating">★★★★★ 9.5</div>
+                </div>
+            </div>
+
+            <div class="anime-card" data-name="Demon Slayer" data-category="Fantasia">
+                <img src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=500&q=80">
+                <div class="anime-info">
+                    <h3>Demon Slayer</h3>
+                    <p>Fantasia • Ação</p>
+                    <div class="rating">★★★★★ 9.0</div>
+                </div>
+            </div>
+
+            <div class="anime-card" data-name="Jujutsu Kaisen" data-category="Ação">
+                <img src="https://images.unsplash.com/photo-1614583224978-f4f4e9e5e7d9?auto=format&fit=crop&w=500&q=80">
+                <div class="anime-info">
+                    <h3>Jujutsu Kaisen</h3>
+                    <p>Ação • Fantasia</p>
+                    <div class="rating">★★★★★ 9.1</div>
+                </div>
+            </div>
+
+            <div class="anime-card" data-name="Attack on Titan" data-category="Ação">
+                <img src="https://images.unsplash.com/photo-1541560052-77ec1bbc09f7?auto=format&fit=crop&w=500&q=80">
+                <div class="anime-info">
+                    <h3>Attack on Titan</h3>
+                    <p>Ação • Drama</p>
+                    <div class="rating">★★★★★ 9.6</div>
+                </div>
+            </div>
+
+            <div class="anime-card" data-name="Dragon Ball" data-category="Ação">
+                <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=500&q=80">
+                <div class="anime-info">
+                    <h3>Dragon Ball</h3>
+                    <p>Ação • Aventura</p>
+                    <div class="rating">★★★★★ 8.9</div>
+                </div>
+            </div>
+
+            <div class="anime-card" data-name="My Hero Academia" data-category="Ação">
+                <img src="https://images.unsplash.com/photo-1606041008023-472dfb5e530f?auto=format&fit=crop&w=500&q=80">
+                <div class="anime-info">
+                    <h3>My Hero Academia</h3>
+                    <p>Ação • Fantasia</p>
+                    <div class="rating">★★★★☆ 8.7</div>
+                </div>
+            </div>
+
+            <div class="anime-card" data-name="Spy x Family" data-category="Comédia">
+                <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=500&q=80">
+                <div class="anime-info">
+                    <h3>Spy x Family</h3>
+                    <p>Comédia • Ação</p>
+                    <div class="rating">★★★★★ 8.8</div>
+                </div>
+            </div>
+
+            <div class="anime-card" data-name="Death Note" data-category="Ação">
+                <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=500&q=80">
+                <div class="anime-info">
+                    <h3>Death Note</h3>
+                    <p>Suspense • Ação</p>
+                    <div class="rating">★★★★★ 9.4</div>
+                </div>
+            </div>
+
+            <div class="anime-card" data-name="Sword Art Online" data-category="Fantasia">
+                <img src="https://images.unsplash.com/photo-1535016120720-40c646be5580?auto=format&fit=crop&w=500&q=80">
+                <div class="anime-info">
+                    <h3>Sword Art Online</h3>
+                    <p>Fantasia • Romance</p>
+                    <div class="rating">★★★★☆ 8.2</div>
+                </div>
+            </div>
+
+            <div class="anime-card" data-name="Haikyuu" data-category="Comédia">
+                <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=500&q=80">
+                <div class="anime-info">
+                    <h3>Haikyuu!!</h3>
+                    <p>Esporte • Comédia</p>
+                    <div class="rating">★★★★★ 9.0</div>
+                </div>
+            </div>
+
+            <div class="anime-card" data-name="Your Name" data-category="Romance">
+                <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=500&q=80">
+                <div class="anime-info">
+                    <h3>Your Name</h3>
+                    <p>Romance • Drama</p>
+                    <div class="rating">★★★★★ 9.1</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <section class="featured" id="destaque">
+
+        <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=700&q=80">
+
+        <div class="featured-content">
+            <h2>Anime em destaque</h2>
+
+            <div class="tags">
+                <span class="tag">Ação</span>
+                <span class="tag">Aventura</span>
+                <span class="tag">Fantasia</span>
+                <span class="tag">Shounen</span>
+            </div>
+
+            <p>
+                Prepare-se para conhecer histórias incríveis, batalhas
+                épicas e personagens inesquecíveis. Escolha seu próximo
+                anime favorito e embarque em uma nova aventura.
+            </p>
+
+            <button class="btn" onclick="alert('Em breve você poderá assistir ao anime!')">
+                ▶ Assistir agora
+            </button>
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+    <p>© 2026 <strong>AnimeVerse</strong> — Feito para fãs de anime ❤️</p>
+</footer>
+
+
+<script>
+    const search = document.getElementById("search");
+    const cards = document.querySelectorAll(".anime-card");
+    const categories = document.querySelectorAll(".category");
+
+    let currentCategory = "Todos";
+
+    // BUSCA
+    search.addEventListener("input", () => {
+        const text = search.value.toLowerCase();
+
+        cards.forEach(card => {
+            const name = card.dataset.name.toLowerCase();
+            const category = card.dataset.category;
+
+            const matchesSearch = name.includes(text);
+            const matchesCategory =
+                currentCategory === "Todos" ||
+                category === currentCategory;
+
+            card.style.display =
+                matchesSearch && matchesCategory
+                ? "block"
+                : "none";
+        });
+    });
+
+    // FILTRO DE CATEGORIAS
+    categories.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            categories.forEach(btn =>
+                btn.classList.remove("active")
+            );
+
+            button.classList.add("active");
+
+            currentCategory = button.dataset.category;
+
+            const text = search.value.toLowerCase();
+
+            cards.forEach(card => {
+
+                const name = card.dataset.name.toLowerCase();
+                const category = card.dataset.category;
+
+                const matchesSearch = name.includes(text);
+
+                const matchesCategory =
+                    currentCategory === "Todos" ||
+                    category === currentCategory;
+
+                card.style.display =
+                    matchesSearch && matchesCategory
+                    ? "block"
+                    : "none";
+            });
+        });
+
+    });
+
+    function scrollToAnimes() {
+        document.getElementById("animes").scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+</script>
+
+</body>
+</html>
